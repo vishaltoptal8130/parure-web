@@ -1,0 +1,7 @@
+Send date: Tuesday 9 February 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Date night, Galentine's or a night in: you're already dressed
+Alternate subject 1: Your Valentine's outfit formula (no shopping required)
+Alternate subject 2: The outfit recipe that's uniquely yours
+Preview text (preheader): Bring together your colours, your proportions and your closet for one easy, standout look.
+Theme: Body + closet: Your date-night formula
+HTML: email.html   Plain text: email.txt   Images: images/

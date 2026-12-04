@@ -1,0 +1,7 @@
+Send date: Tuesday 12 January 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Where your clothes end matters more than you think
+Alternate subject 1: The two-inch trick that changes an outfit
+Alternate subject 2: Proportion, made practical
+Preview text (preheader): A friendly guide to hems, waistbands and long lines, with no measuring tape drama.
+Theme: Body series: Hems, rises and the vertical line
+HTML: email.html   Plain text: email.txt   Images: images/

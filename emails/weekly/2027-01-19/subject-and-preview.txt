@@ -1,0 +1,7 @@
+Send date: Tuesday 19 January 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Autumn or Winter? Your colours are calling
+Alternate subject 1: Rust, emerald or icy pink? Meet the deep seasons
+Alternate subject 2: Six seasons, two families, one cosy read
+Preview text (preheader): Spice tones, jewel tones, and the neutral that might be better for you than black.
+Theme: Colour series: The rich and deep families (Autumn & Winter)
+HTML: email.html   Plain text: email.txt   Images: images/

@@ -1,0 +1,7 @@
+Send date: Tuesday 26 January 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Yes, you can still wear the colour you love
+Alternate subject 1: Off-season colours: the stylist's workarounds
+Alternate subject 2: Your season is a tool, not a rule
+Preview text (preheader): Keep it off your face, put it on your feet, or bridge it with a neutral.
+Theme: Colour series: How to wear colours outside your season
+HTML: email.html   Plain text: email.txt   Images: images/

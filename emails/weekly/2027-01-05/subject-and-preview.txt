@@ -1,0 +1,7 @@
+Send date: Tuesday 5 January 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): New year, same wardrobe (and that's the point)
+Alternate subject 1: Your no-buy January starter kit
+Alternate subject 2: The best thing to "buy" in January: nothing
+Preview text (preheader): A closet reset that's about finding what you love, not throwing things out.
+Theme: Shop your closet: The no-buy January reset
+HTML: email.html   Plain text: email.txt   Images: images/

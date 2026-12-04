@@ -1,0 +1,7 @@
+Send date: Tuesday 15 December 2026 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Your party outfit is already in your wardrobe
+Alternate subject 1: Party season, zero shopping bags
+Alternate subject 2: Three holiday looks hiding in your closet
+Preview text (preheader): A party-ready formula using what you own, plus how to make it sparkle in your colours.
+Theme: Shop your closet: Holiday party edition
+HTML: email.html   Plain text: email.txt   Images: images/

@@ -1,0 +1,7 @@
+Send date: Tuesday 29 December 2026 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Are you a Spring or a Summer? Here's how to tell
+Alternate subject 1: Peach or powder pink? Your season knows
+Alternate subject 2: The Spring and Summer families, decoded
+Preview text (preheader): Six seasons, two families, and the shades you probably already own.
+Theme: Colour series: The light and soft families (Spring & Summer)
+HTML: email.html   Plain text: email.txt   Images: images/

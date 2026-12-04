@@ -1,0 +1,7 @@
+Send date: Tuesday 22 December 2026 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Your body isn't a problem to solve
+Alternate subject 1: The kindest guide to proportion you'll read this year
+Alternate subject 2: Dress for harmony, not for hiding
+Preview text (preheader): A fresh, flaw-free take on dressing for your shape, just in time for the holidays.
+Theme: Body series: Balance, not rules
+HTML: email.html   Plain text: email.txt   Images: images/

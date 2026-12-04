@@ -1,0 +1,7 @@
+Send date: Tuesday 2 February 2027 (US Eastern Time; send only after Anne approves)
+Subject (chosen): Your perfect Valentine's red (it depends on your season)
+Alternate subject 1: Not all reds are created equal
+Alternate subject 2: Pink, red or berry? Find your Valentine's shade
+Preview text (preheader): Coral, raspberry, brick or true red: the season-by-season guide to love-day colours.
+Theme: Colour series: Valentine's colours by season
+HTML: email.html   Plain text: email.txt   Images: images/
