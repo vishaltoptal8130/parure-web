@@ -12,7 +12,8 @@
 //      It is a button, not an auto-confirm, because corporate mail scanners
 //      open every link in an email.
 //   3. POST token=... (the button) creates the contact in Resend, then sends
-//      the welcome email, the catch-up issues and the admin notification.
+//      the welcome email and the admin notification. Past issues are not
+//      resent: a burst of old emails to a new subscriber hurts deliverability.
 //
 // Environment variables required (set in Netlify Dashboard):
 //   - RESEND_API_KEY      — Your Resend API key
@@ -28,7 +29,6 @@ import { Resend } from 'resend';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import { sendCatchUpEmails } from '../lib/seasonLetterSchedule.js';
 
 // ── Initialize Resend client (runs once per cold start) ──────────────
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -304,8 +304,8 @@ export default async (req, context) => {
   return jsonResponse({ success: true, message: 'Check your inbox to confirm.' });
 };
 
-// Runs only after the person clicks Confirm: add the contact, then welcome,
-// catch-up and the admin notification for new subscribers.
+// Runs only after the person clicks Confirm: add the contact, then the
+// welcome email and the admin notification for new subscribers.
 async function subscribeConfirmed(email) {
   const audienceId = process.env.RESEND_AUDIENCE_ID;
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'Parure La Plee <anne@parureapp.com>';
@@ -330,7 +330,7 @@ async function subscribeConfirmed(email) {
 
     if (error) {
       if (error.name === 'validation_error' || error.message?.includes('already exists')) {
-        console.log(`[waitlist] ℹ Contact already exists: ${email} — skipping welcome + catch-up`);
+        console.log(`[waitlist] ℹ Contact already exists: ${email} — skipping welcome`);
         isNewContact = false;
       } else {
         console.error('[waitlist] ✗ Resend contacts.create error:', JSON.stringify(error));
@@ -345,7 +345,7 @@ async function subscribeConfirmed(email) {
   }
 
   // ─────────────────────────────────────────────────────────────────
-  // Step 2: Welcome + catch-up (NEW subscribers only)
+  // Step 2: Welcome + admin notice (NEW subscribers only)
   // ─────────────────────────────────────────────────────────────────
   if (isNewContact) {
     const htmlContent = welcomeEmailHtml || `
@@ -377,16 +377,6 @@ async function subscribeConfirmed(email) {
       }
     } catch (err) {
       console.error('[waitlist] ✗ Welcome email send exception:', err.message);
-    }
-
-    // Late joiners: backfill any Season Letter issues already sent
-    try {
-      const catchUp = await sendCatchUpEmails(resend, { email, fromEmail });
-      console.log(
-        `[waitlist] ✓ Catch-up done for ${email}: sent=[${catchUp.sent.join(',')}] skipped=[${catchUp.skipped.join(',')}]`
-      );
-    } catch (err) {
-      console.error('[waitlist] ✗ Catch-up exception:', err.message);
     }
 
     // Admin notification
