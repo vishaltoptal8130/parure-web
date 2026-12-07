@@ -1152,9 +1152,10 @@ html:not(.js) .pb-grid i:not(.w){background:#E6C4A2;border-color:#E6C4A2}
       <input type="hidden" name="source" value="cta-section">
       <label class="sr" for="cta-email">Your email address</label>
       <input type="email" name="email" autocomplete="email" placeholder="Your email address" required id="cta-email">
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="cta-website">Leave this field empty</label><input type="text" name="website" id="cta-website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-ink">Join Newsletter</button>
     </form>
-    <div class="cta-success" id="cta-success" role="status">You're subscribed! We'll email you with updates and style tips. Welcome to Parure La Plee.</div>
+    <div class="cta-success" id="cta-success" role="status">Almost there. We've sent you an email: click the link inside to confirm your subscription.</div>
   </div>
 </section>
 
@@ -1286,7 +1287,7 @@ window.addEventListener('pointerup', function(){ if (!down) return; down = false
 
 // Newsletter signup: same endpoint and Meta tracking as the current homepage
 (function(){
-  var form = document.getElementById('cta-form'), ok = document.getElementById('cta-success'), busy = {};
+  var form = document.getElementById('cta-form'), ok = document.getElementById('cta-success'), busy = {}, loadedAt = Date.now();
   if (!form) return;
   function cookie(n){ var m = document.cookie.match(new RegExp('(?:^|; )' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
   form.addEventListener('submit', function(e){
@@ -1304,7 +1305,7 @@ window.addEventListener('pointerup', function(){ if (!down) return; down = false
     function done(){ form.style.display = 'none'; ok.style.display = 'block'; }
     fetch('/.netlify/functions/waitlist', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, eventId: eventId, fbp: cookie('_fbp'), fbc: cookie('_fbc'), fbclid: fbclid })
+      body: JSON.stringify({ email: email, eventId: eventId, fbp: cookie('_fbp'), fbc: cookie('_fbc'), fbclid: fbclid, website: (document.getElementById('cta-website') || {}).value || '', elapsed: Date.now() - loadedAt })
     }).then(done).catch(function(err){ console.error('Waitlist submission error:', err); done(); });
   });
 })();
