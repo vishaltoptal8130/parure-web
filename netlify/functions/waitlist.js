@@ -128,8 +128,8 @@ const invalidLinkPage = () => pageResponse(
 
 // ── Meta Conversions API (CAPI) Helper ──────────────────────────────
 async function sendMetaCapiEvent({ email, eventId, fbp, fbc, fbclid, req, context }) {
-  const pixelId = process.env.META_PIXEL_ID || '1027413000094780';
-  const accessToken = process.env.META_CAPI_TOKEN || 'EAAWNmZCOIgKoBSM84ZAlBan7AuUPlwVYFAQ6DtlHygvYyLxC6wWUXTGZAEPB4sxplOtTVTWlcpb6CZAbwsrzZAzqIroIA9weGx6savyuLdMXJcAJfm5MEiVPI8YI3g1CdZBxni7pNVDwmOhDwgi7y5UrMvVzJzH8KfwWRlvriBZCX4C8PoYjlE0O3tb45AjUi2UxgZDZD';
+  const pixelId = process.env.META_PIXEL_ID;
+  const accessToken = process.env.META_CAPI_TOKEN;
 
   if (!pixelId || !accessToken) {
     console.warn('[waitlist] Meta CAPI: Missing pixelId or accessToken');

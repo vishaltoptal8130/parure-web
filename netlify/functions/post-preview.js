@@ -13,13 +13,13 @@
 // App Store / Google Play buttons. Phones with the app installed never reach
 // this page at all — iOS Universal Links / Android App Links open the app.
 //
-// Environment variables (optional, defaults are the public app values):
+// Environment variables (required; set in .env locally and on Netlify):
 //   - SUPABASE_URL
 //   - SUPABASE_ANON_KEY  (public anon key, same one shipped in the app)
 // ─────────────────────────────────────────────────────────────────────
 
-const SUPABASE_URL = process.env.SUPABASE_URL || "https://hcunlytijzmzxklrxxsr.supabase.co";
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjdW5seXRpanptenhrbHJ4eHNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzYzMzQsImV4cCI6MjA5NzMxMjMzNH0.G_YGI-z7xz-oUeKPCnRjS-_Ei_2yT5eth8iWR4zzPAg";
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const SITE = "https://parure.app";
 const FALLBACK_IMAGE = `${SITE}/join/icon.png`;
 const UUID_RE = /\/post\/([0-9a-fA-F-]{36})\/?$/;
